@@ -14,3 +14,20 @@ document.querySelectorAll(".main-nav a").forEach((link) => {
     menuButton.setAttribute("aria-expanded", "false");
   });
 });
+
+const contactForm = document.querySelector(".contact-form");
+
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+
+  const formData = new FormData(contactForm);
+  const params = new URLSearchParams({
+    view: "cm",
+    fs: "1",
+    to: "serrasport@gmail.com",
+    su: "Consulta des del web de Serra Sport",
+    body: `Nom: ${formData.get("name")}\nCorreu: ${formData.get("email")}\n\n${formData.get("message")}`,
+  });
+
+  window.location.href = `https://mail.google.com/mail/?${params}`;
+});
