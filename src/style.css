@@ -365,6 +365,12 @@ a {
     sans-serif;
   letter-spacing: 0.17em;
 }
+.ticker-copy {
+  display: contents;
+}
+.ticker-copy[aria-hidden="true"] {
+  display: none;
+}
 .ticker-track i {
   font-size: 11px;
   font-style: normal;
@@ -968,9 +974,30 @@ a {
   }
   .ticker-track {
     justify-content: flex-start;
-    gap: 26px;
-    padding: 15px 20px;
+    width: max-content;
+    min-width: 200%;
+    padding: 15px 0;
     font-size: 13px;
+    animation: ticker-scroll 18s linear infinite;
+  }
+  .ticker-copy {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 26px;
+    padding: 0 20px;
+  }
+  .ticker-copy[aria-hidden="true"] {
+    display: flex;
+  }
+  .ticker-track span,
+  .ticker-track i {
+    flex: 0 0 auto;
+  }
+  @keyframes ticker-scroll {
+    to {
+      transform: translateX(-50%);
+    }
   }
   .section,
   .cta-section,
@@ -1083,6 +1110,12 @@ a {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
+}
+
 @media (max-width: 420px) {
   .project-gallery {
     grid-template-columns: 1fr;
@@ -1123,12 +1156,9 @@ a {
   .stats div {
     min-width: calc(50% - 9px);
   }
-  .ticker-track {
+  .ticker-copy {
     gap: 18px;
-  }
-  .ticker-track span:nth-of-type(n + 4),
-  .ticker-track i:nth-of-type(n + 4) {
-    display: none;
+    padding-inline: 14px;
   }
   .opening {
     gap: 14px;
