@@ -472,16 +472,7 @@ a {
   position: relative;
   min-height: 620px;
   overflow: hidden;
-  background:
-    linear-gradient(145deg, transparent 20%, #fed4092e),
-    url("https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=85")
-      center/cover;
-}
-.split-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(45deg, #000a, transparent 62%);
+  background: #e53935;
 }
 .image-label,
 .image-quote {
@@ -549,6 +540,7 @@ a {
 }
 
 .projects-section {
+  padding-bottom: 40px;
   color: #fff;
   background: #010101;
 }
@@ -565,11 +557,20 @@ a {
   font-size: 14px;
   line-height: 1.7;
 }
+.project-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.project-placeholder {
+  aspect-ratio: 1.45;
+  background: #e53935;
+}
 
 .cta-section {
   position: relative;
   overflow: hidden;
-  padding: 110px 0;
+  padding: 70px 0;
   color: #fff;
   background: var(--ink);
 }
@@ -598,10 +599,21 @@ a {
   padding: 120px 0;
   background: var(--yellow);
 }
+.contact-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 40px;
+  margin-bottom: 56px;
+}
+.contact-intro > div {
+  max-width: 580px;
+}
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 80px;
+  align-items: start;
 }
 .contact-section p {
   max-width: 410px;
@@ -612,8 +624,52 @@ a {
 .contact-section .button {
   margin-top: 22px;
 }
+.contact-form {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+  padding: 32px;
+  background: #fff8;
+  border: 1px solid #0002;
+}
+.contact-form h3 {
+  margin: 0 0 8px;
+  font:
+    700 25px "Chakra Petch",
+    sans-serif;
+  text-transform: uppercase;
+}
+.contact-form label {
+  margin-top: 8px;
+  color: #6a5d00;
+  font-size: 11px;
+  font-weight: 700;
+}
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  color: #151515;
+  font: inherit;
+  background: #fff8;
+  border: 1px solid #0004;
+  border-radius: 0;
+}
+.contact-form .button {
+  justify-self: start;
+  margin-top: 8px;
+}
+.contact-section .contact-form-note {
+  margin: 2px 0 0;
+  font-size: 11px;
+}
+.contact-form-note a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 .contact-details {
-  padding-top: 15px;
+  padding-top: 12px;
 }
 .contact-line {
   display: flex;
@@ -722,7 +778,75 @@ a {
   color: #62635f;
   font-size: 10px;
 }
-
+.legal-main {
+  min-height: calc(100vh - 60px);
+  padding: 150px 0 100px;
+}
+.legal-content {
+  max-width: 860px;
+}
+.legal-content h1 {
+  margin: 24px 0 12px;
+  font:
+    800 clamp(48px, 8vw, 88px) / 0.95 "Chakra Petch",
+    sans-serif;
+  text-transform: uppercase;
+}
+.legal-content h1 em {
+  color: var(--yellow);
+  font-style: normal;
+}
+.legal-updated {
+  margin: 0 0 48px;
+  color: #73736e;
+  font-size: 12px;
+}
+.legal-content section {
+  margin-top: 46px;
+  scroll-margin-top: 100px;
+}
+.legal-content h2 {
+  margin: 0 0 20px;
+  font:
+    700 30px "Chakra Petch",
+    sans-serif;
+  text-transform: uppercase;
+}
+.legal-content h3 {
+  margin: 28px 0 8px;
+  font-size: 15px;
+}
+.legal-content p,
+.legal-details {
+  color: #555650;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.legal-content a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.legal-details {
+  margin: 24px 0;
+}
+.legal-details div {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.legal-details dt {
+  color: var(--ink);
+  font-weight: 700;
+}
+.legal-details dd {
+  margin: 0;
+}
+.legal-back {
+  margin-top: 48px;
+  font-weight: 700;
+}
 @media (max-width: 1150px) {
   .services-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -778,6 +902,9 @@ a {
   }
   .split-copy {
     padding: 85px 45px;
+  }
+  .contact-grid {
+    gap: 40px;
   }
 }
 
@@ -836,11 +963,29 @@ a {
   .contact-section {
     padding: 80px 0;
   }
+  .projects-section {
+    padding-bottom: 32px;
+  }
   .section-heading {
     align-items: start;
     flex-direction: column;
     gap: 22px;
     margin-bottom: 38px;
+  }
+  .project-gallery {
+    grid-template-columns: none;
+    grid-auto-columns: 80%;
+    grid-auto-flow: column;
+    gap: 16px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+    scroll-snap-type: x mandatory;
+  }
+  .project-placeholder {
+    scroll-snap-align: start;
+  }
+  .cta-section {
+    padding: 64px 0;
   }
   .section h2,
   .split-copy h2,
@@ -895,7 +1040,16 @@ a {
   }
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 50px;
+    gap: 40px;
+  }
+  .contact-intro {
+    align-items: start;
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 40px;
+  }
+  .contact-form {
+    padding: 24px;
   }
   .opening {
     flex-wrap: wrap;
@@ -909,6 +1063,13 @@ a {
   .footer-links {
     flex-wrap: wrap;
     gap: 15px;
+  }
+  .legal-main {
+    padding: 120px 0 75px;
+  }
+  .legal-details div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
   .social-links {
     grid-template-columns: repeat(2, minmax(0, auto));
