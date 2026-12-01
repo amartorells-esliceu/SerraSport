@@ -1,40 +1,9 @@
-QÜESTIONARI I SEGUIMENT DE SERRA SPORT
-======================================
+- P1: Substituir els placeholders vermells per fotografies reals de l'empresa quan estiguin disponibles.
+    - A pàgina principal hi ha 4 espais vermells per a fotos reals:
 
-Punts pendents (ordre numèric)
-------------------------------
+        - El taller: una foto horitzontal de l’espai, on es vegin les màquines o el banc de proves.
+        - Un vehicle al taller: un cotxe o una moto mentre hi treballau.
+        - Un motor de prop: una reconstrucció, modificació o peça fabricada.
+        - Rendiment o competició: un vehicle al banc de proves o preparat per competir.
 
-- P04: Quin any es va fundar Serra Sport?
-- P12: Quina és la descripció oficial del negoci en una o dues frases?
-- P13: Quins serveis oferiu exactament?
-    - P14: Feis manteniment i reparacions generals?
-    - P15: Feis preparació, homologacions o proves ITV?
-    - P17: Quines marques o tipus de vehicles treballau?
-    - P19: Quin servei voleu destacar més?
-- P29: Cal demanar cita prèvia?
-- P35: Quin és el nom legal de l'empresa?
-- P36: Quin és el NIF/CIF?
-- P40: Heu de publicar avís legal, política de privacitat i cookies?
-- P43: Cambiar imatges per unes reals de la empresa
-
-------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------
-------------------------------------------------------------------------------------
-
-Informació i tasques resoltes
------------------------------
-
-- Logotip oficial amb fons transparent a public/SerraSport.png i aplicat a la capçalera i al peu.
-- Colors #010101 i #FED409.
-- Chakra Petch per a títols i Montserrat per a textos.
-- Nom públic Serra Sport.
-- Autorització per publicar persones, vehicles i matrícules.
-- Adreça Carrer Marquès de la Fontsanta, 32, 07320 Santa Maria del Camí.
-- Telèfon 971 62 08 10.
-- Correu serrasport@gmail.com.
-- Horari: dilluns-dijous 09:00-17:30, divendres 08:00-16:00 i cap de setmana tancat.
-- No existeix el domini anterior.
-- Facebook oficial confirmat.
-- Instagram, TikTok i YouTube confirmats.
-- Enllaç de Google Maps confirmat i incorporat.
-- No es publicarà cap correu específic per a privacitat i temes legals.
+- P2: Revisar tots els textos de la web
