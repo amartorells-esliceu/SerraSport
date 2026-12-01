@@ -25,7 +25,6 @@ html {
 body {
   width: 100%;
   max-width: 100%;
-  min-width: 320px;
   margin: 0;
   background: var(--paper);
   overflow-x: clip;
@@ -611,7 +610,7 @@ a {
 }
 .contact-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   gap: 80px;
   align-items: start;
 }
@@ -628,6 +627,7 @@ a {
   display: grid;
   gap: 10px;
   width: 100%;
+  min-width: 0;
   margin: 0;
   padding: 32px;
   background: #fff8;
@@ -649,12 +649,18 @@ a {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   padding: 12px;
   color: #151515;
   font: inherit;
   background: #fff8;
   border: 1px solid #0004;
   border-radius: 0;
+}
+.contact-form textarea {
+  /* eslint-disable-next-line css/use-baseline -- Prevent horizontal resizing beyond the form card. */
+  resize: vertical;
 }
 .contact-form .button {
   justify-self: start;
@@ -903,6 +909,14 @@ a {
   .split-copy {
     padding: 85px 45px;
   }
+  .projects-section .section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .project-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .contact-grid {
     gap: 40px;
   }
@@ -973,16 +987,8 @@ a {
     margin-bottom: 38px;
   }
   .project-gallery {
-    grid-template-columns: none;
-    grid-auto-columns: 80%;
-    grid-auto-flow: column;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    overflow-x: auto;
-    padding-bottom: 8px;
-    scroll-snap-type: x mandatory;
-  }
-  .project-placeholder {
-    scroll-snap-align: start;
   }
   .cta-section {
     padding: 64px 0;
@@ -1015,11 +1021,12 @@ a {
     grid-template-columns: 1fr;
   }
   .split-image {
-    min-height: 500px;
+    min-height: 420px;
   }
   .image-quote {
     left: 25px;
-    bottom: 30px;
+    bottom: 65px;
+    font-size: clamp(32px, 10vw, 42px);
   }
   .image-label {
     top: 27px;
@@ -1073,6 +1080,24 @@ a {
   }
   .social-links {
     grid-template-columns: repeat(2, minmax(0, auto));
+  }
+}
+
+@media (max-width: 420px) {
+  .project-gallery {
+    grid-template-columns: 1fr;
+  }
+  .project-placeholder {
+    aspect-ratio: auto;
+    height: clamp(160px, 45vw, 190px);
+  }
+}
+
+@media (min-width: 421px) and (max-width: 900px) {
+  .project-placeholder:last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 10px);
+    justify-self: center;
   }
 }
 
