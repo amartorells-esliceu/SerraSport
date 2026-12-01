@@ -1,18 +1,366 @@
 <!doctype html>
-<html lang="en">
+<html lang="ca">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="A reusable web template built with Vite, JavaScript, and Tailwind CSS."
+      content="Serra Sport — taller mecànic, preparació i rendiment a Santa Maria del Camí."
     />
-    <meta name="theme-color" content="#111827" />
-    <title>Web Template</title>
+    <meta name="theme-color" content="#010101" />
+    <title>Serra Sport · Mecànica i rendiment</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.7.2/css/all.min.css"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="Serra Sport, inici">
+          <img class="brand-logo" src="/SerraSport.png" alt="Serra Sport" />
+        </a>
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-label="Obrir menú"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars icon" aria-hidden="true"></i>
+        </button>
+        <nav class="main-nav" aria-label="Navegació principal">
+          <a href="#serveis">Serveis</a>
+          <a href="#taller">El taller</a>
+          <a href="#projectes">Projectes</a>
+          <a href="#contacte">Contacte</a>
+          <a class="nav-cta" href="tel:+34971620810">
+            <i class="fa-solid fa-phone icon" aria-hidden="true"></i>
+            971 62 08 10
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-grid"></div>
+        <div class="container hero-content">
+          <div class="eyebrow">
+            <span></span> TALLER MECÀNIC · SANTA MARIA DEL CAMÍ
+          </div>
+          <h1>La teva màquina.<br /><em>El nostre terreny.</em></h1>
+          <p class="hero-copy">
+            Mecànica, preparació i rendiment per als qui entenen que conduir és
+            molt més que anar d'un lloc a l'altre.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-yellow" href="#contacte">
+              Parlem del teu projecte
+              <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+            </a>
+            <a class="text-link" href="#serveis">
+              Descobreix què fem
+              <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="hero-proof">
+            <span>
+              <i class="fa-solid fa-check icon" aria-hidden="true"></i>
+              Taller mecànic i preparació
+            </span>
+            <span>
+              <i class="fa-solid fa-check icon" aria-hidden="true"></i>
+              Equipament MAHA
+            </span>
+          </div>
+        </div>
+        <div class="hero-car" aria-hidden="true">
+          <div class="car-glow"></div>
+          <div class="car-shape"><i></i><b></b></div>
+        </div>
+        <div class="hero-number">01 <span>/</span> 04</div>
+      </section>
+
+      <section class="ticker" aria-label="Especialitats">
+        <div class="ticker-track">
+          <span>PERFORMANCE</span><i>✦</i> <span>PRECISIÓ</span><i>✦</i>
+          <span>CONFIANÇA</span><i>✦</i> <span>PASSIÓ</span><i>✦</i>
+          <span>PERFORMANCE</span>
+        </div>
+      </section>
+
+      <section class="section services-section" id="serveis">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow dark"><span></span> EL QUE FEM</div>
+              <h2>Enginyeria per<br /><em>a la carretera.</em></h2>
+            </div>
+            <p>
+              Des del manteniment del dia a dia fins a la preparació més
+              exigent. Treballem cada vehicle com si fos el nostre.
+            </p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card featured">
+              <span class="card-index">01</span>
+              <div class="service-icon">
+                <i
+                  class="fa-solid fa-screwdriver-wrench icon"
+                  aria-hidden="true"
+                ></i>
+              </div>
+              <h3>Mecànica<br />i preparació</h3>
+              <p>
+                Diagnosi, manteniment i preparació especial per treure el millor
+                de cada vehicle.
+              </p>
+              <a href="#contacte" aria-label="Més informació sobre mecànica">
+                <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <span class="card-index">02</span>
+              <div class="service-icon">
+                <i class="fa-solid fa-bolt icon" aria-hidden="true"></i>
+              </div>
+              <h3>Electricitat<br />i diagnosi</h3>
+              <p>
+                La tecnologia del teu vehicle sota control amb eines de diagnosi
+                avançades.
+              </p>
+              <a
+                href="#contacte"
+                aria-label="Més informació sobre electricitat"
+              >
+                <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <span class="card-index">03</span>
+              <div class="service-icon">
+                <i class="fa-solid fa-gauge-high icon" aria-hidden="true"></i>
+              </div>
+              <h3>Pneumàtics<br />i suspensions</h3>
+              <p>
+                Grip, estabilitat i una posada a punt que notes des del primer
+                revolt.
+              </p>
+              <a href="#contacte" aria-label="Més informació sobre pneumàtics">
+                <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </article>
+
+            <article class="service-card">
+              <span class="card-index">04</span>
+              <div class="service-icon">
+                <i
+                  class="fa-solid fa-tachometer-alt icon"
+                  aria-hidden="true"
+                ></i>
+              </div>
+              <h3>Potència<br />i rendiment</h3>
+              <p>
+                Dinamòmetre 4WD Cartec i equipament MAHA per mesurar i ajustar
+                amb dades reals.
+              </p>
+              <a href="#contacte" aria-label="Més informació sobre rendiment">
+                <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="split-section" id="taller">
+        <div class="split-image">
+          <div class="image-label">
+            SANTA MARIA DEL CAMÍ <span>·</span> MALLORCA
+          </div>
+          <div class="image-quote">
+            “No arreglem<br /><em>cotxes.</em><br />Construïm<br /><em
+              >sensacions.</em
+            >”
+          </div>
+        </div>
+        <div class="split-copy">
+          <div class="eyebrow dark"><span></span> SERRA SPORT</div>
+          <h2>Un taller amb<br /><em>caràcter propi.</em></h2>
+          <p>
+            Som un taller mecànic de Santa Maria del Camí especialitzat en
+            mecànica, electricitat, aire condicionat, pneumàtics i preparacions
+            especials.
+          </p>
+          <p>
+            Coneixem el món del motor perquè el vivim. Per això cada diagnosi és
+            honesta, cada recomanació té un perquè i cada entrega ha de fer-te
+            somriure.
+          </p>
+          <a class="button button-dark" href="#contacte">
+            Coneix-nos
+            <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+          </a>
+          <div class="stats">
+            <div>
+              <strong>General</strong><small>manteniment i reparació</small>
+            </div>
+            <div><strong>4WD</strong><small>dinamòmetre Cartec</small></div>
+            <div><strong>MAHA</strong><small>equipament i proves</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projectes">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span></span> ELS NOSTRES PROJECTES</div>
+              <h2>Mira què<br /><em>fem.</em></h2>
+              <p class="projects-description">
+                Segueix-nos a les xarxes socials per veure els nostres projectes
+                i les feines més recents.
+              </p>
+            </div>
+            <a class="text-link" href="#contacte">
+              Troba'ns a les xarxes
+              <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-section">
+        <div class="container cta-inner">
+          <div class="eyebrow"><span></span> TENS UN PROJECTE AL CAP?</div>
+          <h2>Parlem de<br /><em>màquines.</em></h2>
+          <a class="button button-yellow" href="#contacte">
+            Demana cita
+            <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+          </a>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contacte">
+        <div class="container contact-grid">
+          <div>
+            <div class="eyebrow dark"><span></span> ON SOM</div>
+            <h2>Vine a veure'ns<br /><em>al taller.</em></h2>
+            <p>
+              Passa a saludar, explica'ns què necessites i trobarem la millor
+              manera de fer-ho realitat.
+            </p>
+            <a
+              class="button button-dark"
+              href="https://www.google.com/maps/place/Serra+Sport+TLR/@39.651262,2.7747681,17z/data=!3m1!4b1!4m6!3m5!1s0x1297ea8316c92ba5:0xb5468796ecd08bb4!8m2!3d39.651262!4d2.7747681!16s%2Fg%2F11bw82vcsh?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Com arribar-hi
+              <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+            </a>
+          </div>
+          <div class="contact-details">
+            <div class="contact-line">
+              <i class="fa-solid fa-location-dot icon" aria-hidden="true"></i>
+              <div>
+                <small>ADREÇA</small>
+                <p>
+                  Carrer Marquès de la Fontsanta, 32<br />07320 Santa Maria del
+                  Camí, Mallorca
+                </p>
+              </div>
+            </div>
+            <div class="contact-line">
+              <i class="fa-solid fa-phone icon" aria-hidden="true"></i>
+              <div>
+                <small>TRUCA'NS</small>
+                <p><a href="tel:+34971620810">971 62 08 10</a></p>
+              </div>
+            </div>
+            <div class="contact-line">
+              <i class="fa-solid fa-envelope icon" aria-hidden="true"></i>
+              <div>
+                <small>ESCRIU-NOS</small>
+                <p>
+                  <a href="mailto:serrasport@gmail.com">serrasport@gmail.com</a>
+                </p>
+              </div>
+            </div>
+            <div class="contact-social">
+              <small>PROJECTES I NOVETATS</small>
+              <p>Segueix-nos a les xarxes socials.</p>
+              <div class="social-links" aria-label="Xarxes socials">
+                <a
+                  class="social"
+                  href="https://www.facebook.com/serrasportracing/"
+                  target="_blank"
+                  rel="noreferrer"
+                  ><i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                  Facebook</a
+                >
+                <a
+                  class="social"
+                  href="https://www.instagram.com/serrasport_tlrsport/?hl=es"
+                  target="_blank"
+                  rel="noreferrer"
+                  ><i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                  Instagram</a
+                >
+                <a
+                  class="social"
+                  href="https://www.tiktok.com/@serrasport"
+                  target="_blank"
+                  rel="noreferrer"
+                  ><i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                  TikTok</a
+                >
+                <a
+                  class="social"
+                  href="https://www.youtube.com/@serrasporttlr7466"
+                  target="_blank"
+                  rel="noreferrer"
+                  ><i class="fa-brands fa-youtube" aria-hidden="true"></i>
+                  YouTube</a
+                >
+              </div>
+            </div>
+            <div class="opening">
+              <div>
+                <i class="fa-solid fa-clock icon" aria-hidden="true"></i>
+                <span>HORARI</span>
+              </div>
+              <p>
+                Dilluns — Dijous<br /><strong>09:00 — 17:30</strong><br />
+                Divendres<br /><strong>08:00 — 16:00</strong><br />
+                Dissabte i diumenge<br /><strong>Tancat</strong>
+              </p>
+              <small>Horari oficial</small>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <a class="brand" href="#top">
+          <img class="brand-logo" src="/SerraSport.png" alt="Serra Sport" />
+        </a>
+        <div class="footer-links">
+          <a href="#serveis">Serveis</a>
+          <a href="#taller">El taller</a>
+          <a href="#projectes">Projectes</a>
+          <a href="#contacte">Contacte</a>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 Serra Sport. Santa Maria del Camí.</span>
+        <span>Fet amb gasolina i criteri.</span>
+      </div>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
