@@ -1,3 +1,5 @@
+TASCA:
+
 - P1: Substituir els placeholders vermells per fotografies reals de l'empresa quan estiguin disponibles.
     - A pàgina principal hi ha 4 espais vermells per a fotos reals:
 
@@ -6,4 +8,16 @@
         - Un motor de prop: una reconstrucció, modificació o peça fabricada.
         - Rendiment o competició: un vehicle al banc de proves o preparat per competir.
 
-- P2: Revisar tots els textos de la web
+- P2: Revisar tots els textos de la web.
+
+- P3: Revisar els botons per enviar correu i telefon.
+
+------------------------------------------------------
+
+EN UN FUTUR:
+
+- P1: Posar mes idiomes.
+
+- P2: Posar tema clar i fosc.
+
+...
