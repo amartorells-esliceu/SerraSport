@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 760" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="background" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#010101" />
+      <stop offset="58%" stop-color="#181918" />
+      <stop offset="100%" stop-color="#272821" />
+    </linearGradient>
+    <radialGradient id="ambient" cx="74%" cy="62%" r="62%">
+      <stop offset="0%" stop-color="#4d4b3d" />
+      <stop offset="24%" stop-color="#1c1d1b" stop-opacity=".55" />
+      <stop offset="49%" stop-color="#1c1d1b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="grid-fade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#fff" />
+      <stop offset="80%" stop-color="#fff" stop-opacity="0" />
+    </linearGradient>
+    <pattern id="grid" width="92" height="92" patternUnits="userSpaceOnUse">
+      <path d="M92 0H0V92" fill="none" stroke="#fff" stroke-opacity=".09" />
+    </pattern>
+    <mask id="grid-mask">
+      <rect width="100%" height="100%" fill="url(#grid-fade)" />
+    </mask>
+    <radialGradient id="car-glow">
+      <stop offset="0%" stop-color="#726c40" stop-opacity=".8" />
+      <stop offset="30%" stop-color="#49462c" stop-opacity=".35" />
+      <stop offset="68%" stop-color="#49462c" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="car-body" x1="0%" y1="0%" x2="70%" y2="100%">
+      <stop offset="0%" stop-color="#666762" />
+      <stop offset="40%" stop-color="#1c1d1c" />
+      <stop offset="70%" stop-color="#090a0a" />
+    </linearGradient>
+    <linearGradient id="car-window" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1010" stop-opacity=".9" />
+      <stop offset="100%" stop-color="#50534b" stop-opacity=".18" />
+    </linearGradient>
+    <filter id="glow-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="25" />
+    </filter>
+    <filter id="car-shadow" x="-10%" y="-20%" width="130%" height="150%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="18" />
+      <feOffset dx="-30" dy="40" />
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".8" />
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <path fill="url(#background)" d="M0 0h1600v760H0z" />
+  <path fill="url(#ambient)" d="M0 0h1600v760H0z" />
+  <path
+    fill="url(#grid)"
+    mask="url(#grid-mask)"
+    opacity=".18"
+    d="M0 0h1600v760H0z"
+  />
+  <ellipse
+    cx="1230"
+    cy="550"
+    rx="600"
+    ry="400"
+    fill="url(#car-glow)"
+    filter="url(#glow-blur)"
+  />
+  <g transform="rotate(-3 1235 570) skewX(-14)" filter="url(#car-shadow)">
+    <path
+      d="M779 570c0-63 2-103 18-125 15-21 45-27 98-27h796v280H779z"
+      fill="url(#car-body)"
+    />
+    <path
+      d="M880 436c17-77 37-118 93-132 57-15 357-10 426 5 54 12 95 71 116 127z"
+      fill="url(#car-window)"
+      stroke="#313330"
+      stroke-width="15"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M843 651h830"
+      fill="none"
+      stroke="#fed409"
+      stroke-width="3"
+    />
+    <path
+      d="M843 663h830"
+      fill="none"
+      stroke="#fed409"
+      stroke-opacity=".26"
+      stroke-width="12"
+    />
+    <g fill="#282927" stroke="#080909" stroke-width="17">
+      <ellipse cx="1065" cy="686" rx="93" ry="98" />
+      <ellipse cx="1517" cy="686" rx="93" ry="98" />
+    </g>
+  </g>
+</svg>

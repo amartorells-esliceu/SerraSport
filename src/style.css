@@ -117,33 +117,9 @@ a {
   display: flex;
   align-items: center;
   color: #fff;
-  background: #010101;
-  isolation: isolate;
-}
-.hero:before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -2;
   background:
-    radial-gradient(
-      ellipse at 74% 62%,
-      #4d4b3d 0,
-      rgba(28, 29, 27, 0.55) 24%,
-      transparent 49%
-    ),
-    linear-gradient(110deg, #010101 0%, #181918 58%, #272821 100%);
-}
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  opacity: 0.18;
-  background-image:
-    linear-gradient(#ffffff17 1px, transparent 1px),
-    linear-gradient(90deg, #ffffff17 1px, transparent 1px);
-  background-size: 92px 92px;
-  mask-image: linear-gradient(90deg, #000, transparent 80%);
+    #010101 url("/SerraSport/hero-background.svg") center / 100% 100% no-repeat;
+  isolation: isolate;
 }
 .hero-content {
   padding-top: 78px;
@@ -259,94 +235,6 @@ a {
 .hero-proof .icon {
   color: var(--yellow);
   width: 13px;
-}
-
-.hero-car {
-  position: absolute;
-  z-index: 1;
-  right: 0;
-  bottom: 0;
-  width: 57%;
-  height: 74%;
-  overflow: hidden;
-}
-.car-glow {
-  position: absolute;
-  right: -5%;
-  bottom: 3%;
-  width: 95%;
-  height: 70%;
-  background: radial-gradient(
-    ellipse,
-    #726c40 0,
-    rgba(73, 70, 44, 0.35) 30%,
-    transparent 68%
-  );
-  filter: blur(25px);
-}
-.car-shape {
-  position: absolute;
-  right: -10%;
-  bottom: 11%;
-  width: 100%;
-  height: 45%;
-  border-radius: 50% 8% 10% 10%;
-  transform: skewX(-14deg) rotate(-3deg);
-  background: linear-gradient(168deg, #666762, #1c1d1c 40%, #090a0a 70%);
-  box-shadow: -30px 40px 30px #000;
-}
-.car-shape:before {
-  content: "";
-  position: absolute;
-  left: 9%;
-  top: -55%;
-  width: 60%;
-  height: 88%;
-  border-radius: 80% 15% 0 0;
-  border: 15px solid #313330;
-  border-bottom: 0;
-  background: linear-gradient(135deg, #0d1010e6, #50534b2e);
-}
-.car-shape:after {
-  content: "";
-  position: absolute;
-  left: 7%;
-  bottom: 12%;
-  width: 91%;
-  height: 3px;
-  background: var(--yellow);
-  box-shadow: 0 12px 0 #fed40942;
-}
-.car-shape i,
-.car-shape b {
-  position: absolute;
-  z-index: 2;
-  bottom: -15%;
-  width: 22%;
-  height: 80%;
-  border: 17px solid #080909;
-  border-radius: 50%;
-  background: #282927;
-}
-.car-shape i {
-  left: 15%;
-}
-.car-shape b {
-  right: 8%;
-}
-.hero-number {
-  position: absolute;
-  right: 45px;
-  bottom: 35px;
-  color: var(--yellow);
-  font:
-    600 16px "Chakra Petch",
-    sans-serif;
-  letter-spacing: 0.1em;
-}
-.hero-number span {
-  color: #555;
-  margin: 0 8px;
 }
 
 .ticker {
@@ -1000,10 +888,6 @@ a {
   .hero {
     min-height: 700px;
   }
-  .hero-car {
-    width: 65%;
-    opacity: 0.7;
-  }
   .split-copy {
     padding: 85px 45px;
   }
@@ -1052,17 +936,6 @@ a {
     flex-direction: column;
     gap: 9px;
     margin-top: 42px;
-  }
-  .hero-car {
-    right: -26%;
-    bottom: 2%;
-    width: 100%;
-    height: 43%;
-    opacity: 0.7;
-  }
-  .hero-number {
-    right: 20px;
-    bottom: 22px;
   }
   .ticker-track {
     justify-content: flex-start;
