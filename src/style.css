@@ -18,15 +18,12 @@
 }
 html {
   scroll-behavior: smooth;
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
 }
 body {
-  width: 100%;
-  max-width: 100%;
   margin: 0;
-  background: var(--paper);
+}
+html,
+body {
   overflow-x: clip;
 }
 a {
@@ -50,9 +47,7 @@ a {
 .site-header {
   position: fixed;
   z-index: 10;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   color: #fff;
   background: rgba(16, 17, 18, 0.94);
   border-bottom: 1px solid #ffffff1a;
@@ -117,8 +112,8 @@ a {
   display: flex;
   align-items: center;
   color: #fff;
-  background:
-    #010101 url("/SerraSport/hero-background.svg") center / 100% 100% no-repeat;
+  background: #010101 url("/SerraSport/hero-background.svg") center / 100% 100%
+    no-repeat;
   isolation: isolate;
 }
 .hero-content {
@@ -471,12 +466,12 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
-.project-image {
+.project-image,
+.project-image-frame {
   aspect-ratio: 1.45;
 }
 .project-image-frame {
   overflow: hidden;
-  aspect-ratio: 1.45;
 }
 .project-image {
   display: block;
@@ -573,7 +568,6 @@ a {
 .contact-form input,
 .contact-form textarea {
   width: 100%;
-  max-width: 100%;
   min-width: 0;
   padding: 12px;
   color: #151515;
@@ -599,36 +593,34 @@ a {
   margin: 2px 0 0;
   font-size: 11px;
 }
-.contact-form-fallback {
+.contact-form-fallback,
+.contact-email-fallback {
   display: grid;
   gap: 8px;
+}
+.contact-form-fallback {
   padding: 14px;
   border: 1px solid #6a5d00;
   background: #fff8;
 }
-.contact-form-fallback[hidden] {
-  display: none;
-}
 .contact-email-fallback {
-  display: grid;
-  gap: 8px;
   max-width: 280px;
   margin-top: 8px;
   font-size: 12px;
 }
+.contact-form-fallback[hidden],
 .contact-email-fallback[hidden] {
   display: none;
 }
 .contact-form-fallback p {
   margin: 0;
 }
-.contact-form-fallback .gmail-draft-action {
+.contact-form-fallback .gmail-draft-action,
+.contact-email-fallback .gmail-address-draft {
   justify-self: start;
   margin-top: 0;
 }
 .contact-email-fallback .gmail-address-draft {
-  justify-self: start;
-  margin-top: 0;
   padding: 8px 12px;
   font-size: 11px;
 }
@@ -965,7 +957,6 @@ a {
     }
   }
   .section,
-  .cta-section,
   .contact-section {
     padding: 80px 0;
   }
@@ -979,7 +970,6 @@ a {
     margin-bottom: 38px;
   }
   .project-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
   .cta-section {
@@ -993,9 +983,7 @@ a {
   .services-grid {
     grid-template-columns: 1fr;
   }
-  .service-card,
-  .service-card:nth-child(2),
-  .service-card:nth-child(3) {
+  .service-card {
     min-height: 280px;
     border: 0;
     border-bottom: 1px solid var(--line);
@@ -1039,7 +1027,6 @@ a {
   }
   .contact-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
   }
   .contact-intro {
     align-items: start;
