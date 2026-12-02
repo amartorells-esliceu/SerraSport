@@ -479,6 +479,22 @@ a {
   overflow: hidden;
   background: #e53935;
 }
+.split-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.split-image::after {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(180deg, #0006, transparent 35%),
+    linear-gradient(0deg, #000a, transparent 55%);
+  content: "";
+}
 .image-label,
 .image-quote {
   position: absolute;
@@ -567,8 +583,27 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
+.project-image,
 .project-placeholder {
   aspect-ratio: 1.45;
+}
+.project-image-frame {
+  overflow: hidden;
+  aspect-ratio: 1.45;
+}
+.project-image {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+.project-image-frame .project-image {
+  height: 100%;
+}
+.project-image-zoom {
+  transform: scale(1.28);
+  transform-origin: 68% center;
+}
+.project-placeholder {
   background: #e53935;
 }
 
@@ -1120,6 +1155,8 @@ a {
   .project-gallery {
     grid-template-columns: 1fr;
   }
+  .project-image,
+  .project-image-frame,
   .project-placeholder {
     aspect-ratio: auto;
     height: clamp(160px, 45vw, 190px);
@@ -1127,6 +1164,7 @@ a {
 }
 
 @media (min-width: 421px) and (max-width: 900px) {
+  .project-image-frame:last-child,
   .project-placeholder:last-child {
     grid-column: 1 / -1;
     width: calc(50% - 10px);
