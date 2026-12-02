@@ -1,16 +1,8 @@
 TASCA:
 
-- P1: Substituir els placeholders vermells per fotografies reals de l'empresa quan estiguin disponibles.
-    - A pàgina principal hi ha 4 espais vermells per a fotos reals:
+- Revisar els botons per enviar correu i telefon.
 
-        - El taller: una foto horitzontal de l’espai, on es vegin les màquines o el banc de proves.
-        - Un vehicle al taller: un cotxe o una moto mentre hi treballau.
-        - Un motor de prop: una reconstrucció, modificació o peça fabricada.
-        - Rendiment o competició: un vehicle al banc de proves o preparat per competir.
-
-- P2: Revisar tots els textos de la web.
-
-- P3: Revisar els botons per enviar correu i telefon.
+- Entregar tasca
 
 ------------------------------------------------------
 
