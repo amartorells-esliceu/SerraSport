@@ -743,6 +743,29 @@ a {
 .contact-line a {
   border-bottom: 1px solid #0006;
 }
+.copy-phone-button {
+  margin-left: 12px;
+  padding: 0;
+  color: #6a5d00;
+  font: inherit;
+  font-size: 12px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.copy-phone-button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.copy-phone-status {
+  display: block;
+  min-height: 1em;
+  margin-top: 4px;
+  color: #6a5d00;
+  font-size: 12px;
+}
 .contact-social {
   margin-top: 38px;
 }

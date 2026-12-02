@@ -17,17 +17,44 @@ document.querySelectorAll(".main-nav a").forEach((link) => {
 
 const contactForm = document.querySelector(".contact-form");
 
+const getContactDraft = () => {
+  const formData = new FormData(contactForm);
+  return {
+    subject: "Consulta des del web de Serra Sport",
+    body: `Nom: ${formData.get("name")}\nCorreu: ${formData.get("email")}\n\n${formData.get("message")}`,
+  };
+};
+
 contactForm?.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const formData = new FormData(contactForm);
+  const { subject, body } = getContactDraft();
   const params = new URLSearchParams({
     view: "cm",
     fs: "1",
     to: "serrasport@gmail.com",
-    su: "Consulta des del web de Serra Sport",
-    body: `Nom: ${formData.get("name")}\nCorreu: ${formData.get("email")}\n\n${formData.get("message")}`,
+    su: subject,
+    body,
   });
 
   window.location.href = `https://mail.google.com/mail/?${params}`;
+});
+
+const copyPhoneButton = document.querySelector(".copy-phone-button");
+const copyPhoneStatus = document.querySelector(".copy-phone-status");
+
+copyPhoneButton?.addEventListener("click", async () => {
+  const phoneNumber = "+34971620810";
+
+  if (!navigator.clipboard?.writeText) {
+    copyPhoneStatus.textContent = `No s'ha pogut copiar. Número: ${phoneNumber}`;
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(phoneNumber);
+    copyPhoneStatus.textContent = "Número copiat";
+  } catch {
+    copyPhoneStatus.textContent = `No s'ha pogut copiar. Número: ${phoneNumber}`;
+  }
 });
