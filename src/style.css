@@ -1215,7 +1215,7 @@ a {
   .project-image,
   .project-image-frame {
     aspect-ratio: auto;
-    height: clamp(160px, 45vw, 190px);
+    height: clamp(220px, 62vw, 260px);
   }
 }
 
