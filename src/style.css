@@ -492,17 +492,6 @@ a {
   color: #fff;
   background: var(--ink);
 }
-.cta-section:after {
-  content: "SS";
-  position: absolute;
-  right: -20px;
-  bottom: -160px;
-  color: #1b1c1b;
-  font:
-    900 470px/0.8 "Chakra Petch",
-    sans-serif;
-  font-style: italic;
-}
 .cta-inner {
   position: relative;
   z-index: 1;
