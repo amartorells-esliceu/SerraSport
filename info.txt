@@ -1,7 +1,5 @@
 TASCA:
 
-- Revisar els botons per enviar correu i telefon.
-
 - Entregar tasca
 
 ------------------------------------------------------

@@ -34,10 +34,6 @@
           <a href="#taller">El taller</a>
           <a href="#projectes">Projectes</a>
           <a href="#contacte">Contacte</a>
-          <a class="nav-cta" href="tel:+34971620810">
-            <i class="fa-solid fa-phone icon" aria-hidden="true"></i>
-            971 62 08 10
-          </a>
         </nav>
       </div>
     </header>
@@ -333,16 +329,34 @@
                 rows="4"
                 required
               ></textarea>
-              <button class="button button-dark" type="submit">
-                Obrir Gmail
+              <a
+                class="button button-dark contact-email-action"
+                href="mailto:serrasport@gmail.com"
+              >
+                Obrir el correu
                 <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
-              </button>
+              </a>
               <p class="contact-form-note">
-                S'obrirà Gmail amb el missatge preparat. Inicia sessió si cal i
-                envia'l des d'allà. Si prefereixes un altre correu, envia'l
-                manualment a serrasport@gmail.com. Consulta la
+                El botó obre l'aplicació de correu configurada amb el missatge
+                preparat. Si no s'obre, pots preparar un esborrany a Gmail.
+                Consulta la
                 <a href="./legal.html#privacitat">política de privacitat</a>.
               </p>
+              <div class="contact-form-fallback" hidden>
+                <p>
+                  Si no s'ha obert cap aplicació, obre un esborrany a Gmail.
+                  Pot ser que hagis d'iniciar sessió.
+                </p>
+                <a
+                  class="button button-dark gmail-draft-action"
+                  href="https://mail.google.com/mail/?view=cm&fs=1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Obre l'esborrany a Gmail
+                  <i class="fa-solid fa-arrow-right icon" aria-hidden="true"></i>
+                </a>
+              </div>
             </form>
             <div class="contact-details">
               <div class="contact-line">
@@ -361,11 +375,15 @@
                   <small>TRUCA'NS</small>
                   <p class="phone-contact">
                     <a href="tel:+34971620810">971 62 08 10</a>
-                    <button class="copy-phone-button" type="button">
+                    <button
+                      class="copy-contact-button"
+                      data-copy="+34971620810"
+                      type="button"
+                    >
                       Copia el número
                     </button>
                     <span
-                      class="copy-phone-status"
+                      class="copy-contact-status"
                       role="status"
                       aria-live="polite"
                     ></span>
@@ -377,10 +395,38 @@
                 <div>
                   <small>ESCRIU-NOS</small>
                   <p>
-                    <a href="mailto:serrasport@gmail.com"
+                    <a
+                      class="contact-email-address"
+                      href="mailto:serrasport@gmail.com"
                       >serrasport@gmail.com</a
                     >
+                    <button
+                      class="copy-contact-button"
+                      data-copy="serrasport@gmail.com"
+                      type="button"
+                    >
+                      Copia el correu
+                    </button>
+                    <span
+                      class="copy-contact-status"
+                      role="status"
+                      aria-live="polite"
+                    ></span>
                   </p>
+                  <div class="contact-email-fallback" hidden>
+                    <span>
+                      Si no s'ha obert cap aplicació, prepara un esborrany a
+                      Gmail.
+                    </span>
+                    <a
+                      class="button button-dark gmail-address-draft"
+                      href="https://mail.google.com/mail/?view=cm&fs=1&to=serrasport%40gmail.com"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Obre Gmail
+                    </a>
+                  </div>
                 </div>
               </div>
               <div class="contact-social">

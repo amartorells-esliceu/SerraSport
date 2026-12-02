@@ -16,6 +16,13 @@ document.querySelectorAll(".main-nav a").forEach((link) => {
 });
 
 const contactForm = document.querySelector(".contact-form");
+const contactEmailAction = document.querySelector(".contact-email-action");
+const contactFormFallback = document.querySelector(".contact-form-fallback");
+const gmailDraftAction = document.querySelector(".gmail-draft-action");
+const contactEmailAddress = document.querySelector(".contact-email-address");
+const contactEmailFallback = document.querySelector(".contact-email-fallback");
+let contactFallbackTimeout;
+let contactEmailFallbackTimeout;
 
 const getContactDraft = () => {
   const formData = new FormData(contactForm);
@@ -25,10 +32,13 @@ const getContactDraft = () => {
   };
 };
 
-contactForm?.addEventListener("submit", (event) => {
-  event.preventDefault();
-
+contactEmailAction?.addEventListener("click", (event) => {
+  if (!contactForm?.reportValidity()) {
+    event.preventDefault();
+    return;
+  }
   const { subject, body } = getContactDraft();
+  contactEmailAction.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   const params = new URLSearchParams({
     view: "cm",
     fs: "1",
@@ -36,25 +46,61 @@ contactForm?.addEventListener("submit", (event) => {
     su: subject,
     body,
   });
-
-  window.location.href = `https://mail.google.com/mail/?${params}`;
+  gmailDraftAction.href = `https://mail.google.com/mail/?${params}`;
+  contactFormFallback.hidden = true;
+  window.clearTimeout(contactFallbackTimeout);
+  contactFallbackTimeout = window.setTimeout(() => {
+    if (document.visibilityState === "visible" && document.hasFocus()) {
+      contactFormFallback.hidden = false;
+    }
+  }, 1000);
 });
 
-const copyPhoneButton = document.querySelector(".copy-phone-button");
-const copyPhoneStatus = document.querySelector(".copy-phone-status");
+contactEmailAddress?.addEventListener("click", () => {
+  contactEmailFallback.hidden = true;
+  window.clearTimeout(contactEmailFallbackTimeout);
+  contactEmailFallbackTimeout = window.setTimeout(() => {
+    if (document.visibilityState === "visible" && document.hasFocus()) {
+      contactEmailFallback.hidden = false;
+    }
+  }, 1000);
+});
 
-copyPhoneButton?.addEventListener("click", async () => {
-  const phoneNumber = "+34971620810";
+contactForm?.addEventListener("submit", (event) => {
+  event.preventDefault();
+  contactEmailAction?.click();
+});
 
-  if (!navigator.clipboard?.writeText) {
-    copyPhoneStatus.textContent = `No s'ha pogut copiar. Número: ${phoneNumber}`;
-    return;
+contactForm?.addEventListener("keydown", (event) => {
+  if (event.key === "Enter" && event.target instanceof HTMLInputElement) {
+    event.preventDefault();
+    contactEmailAction?.click();
   }
+});
 
-  try {
-    await navigator.clipboard.writeText(phoneNumber);
-    copyPhoneStatus.textContent = "Número copiat";
-  } catch {
-    copyPhoneStatus.textContent = `No s'ha pogut copiar. Número: ${phoneNumber}`;
-  }
+document.querySelectorAll(".copy-contact-button").forEach((button) => {
+  const status = button.nextElementSibling;
+  const value = button.dataset.copy;
+  let statusTimeout;
+
+  button.addEventListener("click", async () => {
+    let message;
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+
+      await navigator.clipboard.writeText(value);
+      message = "Copiat al porta-retalls.";
+    } catch {
+      message = `No s'ha pogut copiar. Copia manualment: ${value}`;
+    }
+
+    status.textContent = message;
+    window.clearTimeout(statusTimeout);
+    statusTimeout = window.setTimeout(() => {
+      status.textContent = "";
+    }, 3000);
+  });
 });
