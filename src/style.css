@@ -583,8 +583,7 @@ a {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
-.project-image,
-.project-placeholder {
+.project-image {
   aspect-ratio: 1.45;
 }
 .project-image-frame {
@@ -603,10 +602,6 @@ a {
   transform: scale(1.28);
   transform-origin: 68% center;
 }
-.project-placeholder {
-  background: #e53935;
-}
-
 .cta-section {
   position: relative;
   overflow: hidden;
@@ -706,6 +701,11 @@ a {
 .contact-form .button {
   justify-self: start;
   margin-top: 8px;
+}
+.contact-form button.button {
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
 }
 .contact-section .contact-form-note {
   margin: 2px 0 0;
@@ -1213,16 +1213,14 @@ a {
     grid-template-columns: 1fr;
   }
   .project-image,
-  .project-image-frame,
-  .project-placeholder {
+  .project-image-frame {
     aspect-ratio: auto;
     height: clamp(160px, 45vw, 190px);
   }
 }
 
 @media (min-width: 421px) and (max-width: 900px) {
-  .project-image-frame:last-child,
-  .project-placeholder:last-child {
+  .project-image-frame:last-child {
     grid-column: 1 / -1;
     width: calc(50% - 10px);
     justify-self: center;
