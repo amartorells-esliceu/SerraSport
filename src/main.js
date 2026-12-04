@@ -43,6 +43,11 @@ for (const boto of botonsCopiar) {
     const textACopiar = boto.dataset.copy;
     const missatgeEstat = boto.nextElementSibling;
 
+    if (!textACopiar || !(missatgeEstat instanceof HTMLElement)) {
+      console.error("El botó de còpia no té text o element d'estat.", boto);
+      return;
+    }
+
     try {
       await navigator.clipboard.writeText(textACopiar);
       missatgeEstat.textContent = "Copiat al porta-retalls.";
