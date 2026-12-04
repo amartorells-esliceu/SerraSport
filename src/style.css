@@ -566,7 +566,6 @@ a {
   border-radius: 0;
 }
 .contact-form textarea {
-  /* eslint-disable-next-line css/use-baseline -- Prevent horizontal resizing beyond the form card. */
   resize: vertical;
 }
 .contact-form .button {
