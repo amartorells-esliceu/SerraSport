@@ -43,7 +43,8 @@ if (formulari) {
     const assumpte = "Consulta des del web de Serra Sport";
     const textCorreu = `Nom: ${nom}\nCorreu: ${correu}\n\n${missatge}`;
 
-    window.location.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(assumpte)}&body=${encodeURIComponent(textCorreu)}`;
+    const enllacCorreu = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(assumpte)}&body=${encodeURIComponent(textCorreu)}`;
+    window.open(enllacCorreu, "_blank", "noopener,noreferrer");
   });
 }
 
