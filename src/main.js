@@ -18,18 +18,6 @@ if (botoMenu && menu) {
   }
 }
 
-function mostrarAjudaSiNoSobra(caixaAjuda) {
-  if (!caixaAjuda) return;
-
-  caixaAjuda.hidden = true;
-
-  setTimeout(() => {
-    if (document.hasFocus()) {
-      caixaAjuda.hidden = false;
-    }
-  }, 1000);
-}
-
 const formulari = document.querySelector(".contact-form");
 
 if (formulari) {
@@ -47,16 +35,6 @@ if (formulari) {
     window.open(enllacCorreu, "_blank", "noopener,noreferrer");
   });
 }
-
-const enllacCorreu = document.querySelector(".contact-email-address");
-const ajudaCorreu = document.querySelector(".contact-email-fallback");
-
-if (enllacCorreu) {
-  enllacCorreu.addEventListener("click", () => {
-    mostrarAjudaSiNoSobra(ajudaCorreu);
-  });
-}
-
 
 const botonsCopiar = document.querySelectorAll(".copy-contact-button");
 

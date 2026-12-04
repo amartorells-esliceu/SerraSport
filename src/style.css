@@ -581,26 +581,6 @@ a {
   margin: 2px 0 0;
   font-size: 11px;
 }
-.contact-email-fallback {
-  display: grid;
-  gap: 8px;
-}
-.contact-email-fallback {
-  max-width: 280px;
-  margin-top: 8px;
-  font-size: 12px;
-}
-.contact-email-fallback[hidden] {
-  display: none;
-}
-.contact-email-fallback .gmail-address-draft {
-  justify-self: start;
-  margin-top: 0;
-}
-.contact-email-fallback .gmail-address-draft {
-  padding: 8px 12px;
-  font-size: 11px;
-}
 .contact-form-note a {
   text-decoration: underline;
   text-underline-offset: 2px;
