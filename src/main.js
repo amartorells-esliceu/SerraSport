@@ -50,8 +50,10 @@ if (formulari) {
       const textNet = encodeURIComponent(textCorreu);
       botoGmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=serrasport@gmail.com&su=${assumpteNet}&body=${textNet}`;
     }
+    if (ajudaFormulari) {
+      ajudaFormulari.hidden = false;
+    }
     window.location.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(assumpte)}&body=${encodeURIComponent(textCorreu)}`;
-    mostrarAjudaSiNoSobra(ajudaFormulari);
   });
 }
 
