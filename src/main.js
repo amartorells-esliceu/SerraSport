@@ -31,8 +31,6 @@ function mostrarAjudaSiNoSobra(caixaAjuda) {
 }
 
 const formulari = document.querySelector(".contact-form");
-const ajudaFormulari = document.querySelector(".contact-form-fallback");
-const botoGmail = document.querySelector(".gmail-draft-action");
 
 if (formulari) {
   formulari.addEventListener("submit", (event) => {
@@ -45,14 +43,6 @@ if (formulari) {
     const assumpte = "Consulta des del web de Serra Sport";
     const textCorreu = `Nom: ${nom}\nCorreu: ${correu}\n\n${missatge}`;
 
-    if (botoGmail) {
-      const assumpteNet = encodeURIComponent(assumpte);
-      const textNet = encodeURIComponent(textCorreu);
-      botoGmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=serrasport@gmail.com&su=${assumpteNet}&body=${textNet}`;
-    }
-    if (ajudaFormulari) {
-      ajudaFormulari.hidden = false;
-    }
     window.location.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(assumpte)}&body=${encodeURIComponent(textCorreu)}`;
   });
 }
