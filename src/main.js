@@ -1,76 +1,86 @@
 import "./style.css";
 
-const menuButton = document.querySelector(".menu-toggle");
-const nav = document.querySelector(".main-nav");
+const botoMenu = document.querySelector(".menu-toggle");
+const menu = document.querySelector(".main-nav");
 
-menuButton.addEventListener("click", () => {
-  menuButton.setAttribute("aria-expanded", nav.classList.toggle("is-open"));
-});
-
-nav.querySelectorAll("a").forEach((link) =>
-  link.addEventListener("click", () => {
-    nav.classList.remove("is-open");
-    menuButton.setAttribute("aria-expanded", "false");
-  }),
-);
-
-const contactForm = document.querySelector(".contact-form");
-const contactFormFallback = document.querySelector(".contact-form-fallback");
-const gmailDraftAction = document.querySelector(".gmail-draft-action");
-const contactEmailAddress = document.querySelector(".contact-email-address");
-const contactEmailFallback = document.querySelector(".contact-email-fallback");
-const fallbackTimers = new WeakMap();
-
-const showFallback = (fallback) => {
-  fallback.hidden = true;
-  window.clearTimeout(fallbackTimers.get(fallback));
-  fallbackTimers.set(
-    fallback,
-    window.setTimeout(() => {
-      if (document.visibilityState === "visible" && document.hasFocus()) {
-        fallback.hidden = false;
-      }
-    }, 1000),
-  );
-};
-
-contactForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  const data = new FormData(contactForm);
-  const subject = "Consulta des del web de Serra Sport";
-  const body = `Nom: ${data.get("name")}\nCorreu: ${data.get("email")}\n\n${data.get("message")}`;
-  const params = new URLSearchParams({
-    view: "cm",
-    fs: "1",
-    to: "serrasport@gmail.com",
-    su: subject,
-    body,
+if (botoMenu && menu) {
+  botoMenu.addEventListener("click", () => {
+    const estaObert = menu.classList.toggle("is-open");
+    botoMenu.setAttribute("aria-expanded", estaObert);
   });
-  gmailDraftAction.href = `https://mail.google.com/mail/?${params}`;
-  window.location.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  showFallback(contactFormFallback);
-});
 
-contactEmailAddress.addEventListener("click", () =>
-  showFallback(contactEmailFallback),
-);
+  const enllacos = menu.querySelectorAll("a");
+  for (const enllac of enllacos) {
+    enllac.addEventListener("click", () => {
+      menu.classList.remove("is-open");
+      botoMenu.setAttribute("aria-expanded", "false");
+    });
+  }
+}
 
-document.querySelectorAll(".copy-contact-button").forEach((button) => {
-  const status = button.nextElementSibling;
-  const value = button.dataset.copy;
-  let statusTimeout;
+function mostrarAjudaSiNoSobra(caixaAjuda) {
+  if (!caixaAjuda) return;
 
-  button.addEventListener("click", async () => {
+  caixaAjuda.hidden = true;
+
+  setTimeout(() => {
+    if (document.hasFocus()) {
+      caixaAjuda.hidden = false;
+    }
+  }, 1000);
+}
+
+const formulari = document.querySelector(".contact-form");
+const ajudaFormulari = document.querySelector(".contact-form-fallback");
+const botoGmail = document.querySelector(".gmail-draft-action");
+
+if (formulari) {
+  formulari.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    const nom = formulari.elements.name.value;
+    const correu = formulari.elements.email.value;
+    const missatge = formulari.elements.message.value;
+
+    const assumpte = "Consulta des del web de Serra Sport";
+    const textCorreu = `Nom: ${nom}\nCorreu: ${correu}\n\n${missatge}`;
+
+    if (botoGmail) {
+      const assumpteNet = encodeURIComponent(assumpte);
+      const textNet = encodeURIComponent(textCorreu);
+      botoGmail.href = `https://mail.google.com/mail/?view=cm&fs=1&to=serrasport@gmail.com&su=${assumpteNet}&body=${textNet}`;
+    }
+    window.location.href = `mailto:serrasport@gmail.com?subject=${encodeURIComponent(assumpte)}&body=${encodeURIComponent(textCorreu)}`;
+    mostrarAjudaSiNoSobra(ajudaFormulari);
+  });
+}
+
+const enllacCorreu = document.querySelector(".contact-email-address");
+const ajudaCorreu = document.querySelector(".contact-email-fallback");
+
+if (enllacCorreu) {
+  enllacCorreu.addEventListener("click", () => {
+    mostrarAjudaSiNoSobra(ajudaCorreu);
+  });
+}
+
+
+const botonsCopiar = document.querySelectorAll(".copy-contact-button");
+
+for (const boto of botonsCopiar) {
+  boto.addEventListener("click", async () => {
+    const textACopiar = boto.dataset.copy;
+    const missatgeEstat = boto.nextElementSibling;
+
     try {
-      await navigator.clipboard.writeText(value);
-      status.textContent = "Copiat al porta-retalls.";
+      await navigator.clipboard.writeText(textACopiar);
+      missatgeEstat.textContent = "Copiat al porta-retalls.";
     } catch {
-      status.textContent = `No s'ha pogut copiar. Copia manualment: ${value}`;
+      missatgeEstat.textContent = `Copia manualment: ${textACopiar}`;
     }
 
-    window.clearTimeout(statusTimeout);
-    statusTimeout = window.setTimeout(() => {
-      status.textContent = "";
+    setTimeout(() => {
+      missatgeEstat.textContent = "";
     }, 3000);
   });
-});
+}
